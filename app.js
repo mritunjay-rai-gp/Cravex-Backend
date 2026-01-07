@@ -13,7 +13,10 @@ const searchRoutes = require('./routes/searchRoutes')
 const connectDB = require("./config/mongooseConnection")
 const cors= require('cors')
 app.use(cors({
-    origin: "http://localhost:5173", credentials: true
+    origin: ["http://localhost:5173","https://cravex-frontend.vercel.app"] ,
+            
+       
+    credentials: true
 }));
 connectDB();
 const PORT= process.env.PORT || 3000;
