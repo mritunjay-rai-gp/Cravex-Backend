@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pending Recipes</title>
+<style>
+ body{background:#111;color:white;font-family:Arial;padding:20px;}
+ .card{background:#222;padding:15px;margin:10px;border-radius:8px;width:280px;display:inline-block;}
+ img{width:100%;height:150px;object-fit:cover;border-radius:6px;margin-bottom:10px;}
+ button{padding:6px 12px;border:none;border-radius:4px;cursor:pointer;}
+ .approve{background:#28a745;color:white;}
+ .reject{background:#dc3545;color:white;margin-left:10px;}
+</style>
+</head>
+
+<body>
+ <h1>Pending Recipes</h1>
+ <hr>
+
+ <% recipes.forEach(r=>{ %>
+    <div class="card">
+        <h3><%= r.title %></h3>
+        <p><%= r.desc %></p>
+        <img src="<%= r.image %>"/>
+        
+        <div>
+            <a href="/admin/approve/<%= r._id %>">
+                <button class="approve">Approve</button>
+            </a>
+
+            <a href="/admin/reject/<%= r._id %>">
+                <button class="reject">Reject</button>
+            </a>
+        </div>
+    </div>
+ <% }) %>
+
+</body>
+</html>
